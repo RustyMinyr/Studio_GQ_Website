@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { ArrowLink } from "@/components/ui/ArrowLink";
-import { Reveal } from "@/components/ui/Reveal";
 
 export function Hero() {
   return (
@@ -31,37 +30,31 @@ export function Hero() {
 
       <div className="site-container flex min-h-[100svh] items-end pb-16 pt-32 sm:pb-20 lg:items-center lg:pb-12 lg:pt-36">
         <div className="max-w-[760px]">
-          <Reveal delay={0.05}>
-            <p className="text-[10px] font-medium tracking-[0.22em] text-white/75 sm:text-[11px]">
-              film.photography.podcast.
-            </p>
-          </Reveal>
+          <p className="text-[10px] font-medium tracking-[0.22em] text-white/75 sm:text-[11px]">
+            film.photography.podcast.
+          </p>
 
-          <Reveal delay={0.14}>
-            <h1
-              id="home-hero-heading"
-              className="mt-6 max-w-[9ch] text-[clamp(3.5rem,8.2vw,7.25rem)] font-normal leading-[0.91] tracking-[-0.055em]"
-            >
-              Create Without Compromise.
-            </h1>
-          </Reveal>
+          <h1
+            id="home-hero-heading"
+            className="mt-6 max-w-[9ch] text-[clamp(3.5rem,8.2vw,7.25rem)] font-normal leading-[0.91] tracking-[-0.055em]"
+          >
+            Create Without Compromise.
+          </h1>
 
-          <Reveal delay={0.23}>
-            <p className="mt-7 max-w-[590px] text-[15px] leading-7 text-white/70 sm:text-[17px] sm:leading-8">
-              Studio GQ is a purpose-built film, video and photography studio in
-              Gqeberha | Port Elizabeth, Eastern Cape, created for film,
-              videography, podcast, greenscreen and content productions.
-            </p>
-          </Reveal>
+          <p className="mt-7 max-w-[590px] text-[15px] leading-7 text-white/70 sm:text-[17px] sm:leading-8">
+            Studio GQ is a purpose-built film, video and photography studio in
+            Gqeberha | Port Elizabeth, Eastern Cape, created for film,
+            videography, podcast, greenscreen and content productions.
+          </p>
 
-          <Reveal delay={0.32} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <ArrowLink href="/booking" variant="light">
               Book the studio
             </ArrowLink>
             <ArrowLink href="#about" variant="outline-light">
               Explore the space
             </ArrowLink>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

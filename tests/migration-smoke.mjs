@@ -22,6 +22,28 @@ async function request(path,body,cookie='',headers={}) {
 try {
   for(let i=0;i<60;i++){try{if((await request('/api/health')).ok)break;}catch{} await new Promise(r=>setTimeout(r,250));}
   assert.equal((await request('/api/health')).status,200);
+  const bookingPage=await request('/booking');
+  const policy=bookingPage.headers.get('content-security-policy');
+  assert.match(policy,/script-src 'self' 'nonce-/);
+  assert.notEqual(policy,(await request('/booking')).headers.get('content-security-policy'));
+  const month=new Intl.DateTimeFormat('en-ZA',{month:'long',year:'numeric',timeZone:'Africa/Johannesburg'}).format(new Date());
+  assert.ok((await bookingPage.text()).includes(month),'Render the current South African booking month');
+  assert.equal((await request('/api/availability')).status,200);
+  const sitemap=await (await request('/sitemap.xml')).text();
+  const pages=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+  assert.ok(pages.includes('/studio-tour'));
+  const titles=new Set();
+  for (const path of pages) {
+    const page=await request(path);
+    assert.equal(page.status,200,path);
+    const html=await page.text();
+    const title=html.match(/<title>(.*?)<\/title>/)?.[1];
+    assert.ok(title && !titles.has(title),'Distinct search title for '+path);
+    titles.add(title);
+    assert.ok(!html.includes('openingHoursSpecification'),'Appointment-only studio');
+    if(path==='/') assert.doesNotMatch(html,/<video[^>]+poster=/);
+    if(path==='/studio-tour') assert.match(html,/VideoObject/);
+  }
   assert.equal((await request('/crew')).status,307,'Crew page must check runtime authentication, not a build-time setup screen');
   assert.match(await (await request('/crew/login')).text(),/name="password"/,'Runtime login form is rendered');
   for(const path of ['/','/booking','/services','/resources','/privacy','/terms','/sitemap.xml','/robots.txt']) assert.equal((await request(path)).status,200,path);

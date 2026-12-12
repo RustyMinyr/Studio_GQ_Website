@@ -19,33 +19,33 @@ export const studioServices = [
   {
     slug: "studio-hire",
     title: "Professional studio hire in Gqeberha | Port Elizabeth.",
-    seoTitle: "Studio Hire Gqeberha | Port Elizabeth",
+    seoTitle: "Studio Hire Rates & Facilities in Gqeberha",
     description:
-      "Hire a private film, video and photography studio in Gqeberha | Port Elizabeth, Eastern Cape, for interviews, podcasts and content production.",
+      "Compare R2,500 half-day and R4,500 full-day studio hire in Fairview, Gqeberha. See session times, facilities and what to include in your quote request.",
     eyebrow: "Studio hire",
     intro:
-      "Studio GQ is a purpose-built studio in Gqeberha | Port Elizabeth for productions that need privacy, flexibility and a professional place to work. Plan the space around a focused portrait, a film or videography shoot, a podcast conversation or a larger content-production brief in the Eastern Cape.",
+      "Hire our private studio in Fairview, Gqeberha (Port Elizabeth) for photography, film, interviews and podcasts. A four-hour session costs R2,500 and a ten-hour day costs R4,500. Gear and crew are quoted separately.",
     sections: [
       {
-        heading: "A space that adapts to the brief",
-        body: "Flexible shooting spaces make it possible to plan different layouts around the intended frame and production workflow. Share the visual references, shot list and practical requirements early so the space can be considered as part of the production plan.",
+        heading: "120 m² across two floors",
+        body: "Studio GQ has 60 m² downstairs and 60 m² upstairs. Send us your widest shot, crew size and equipment list so we can check how your setup will fit. Visits are by appointment.",
       },
       {
         heading: "Keep preparation close to set",
         body: "On-site hair, makeup and wardrobe facilities give talent a dedicated place to prepare while remaining close to the studio. This helps the day move between preparation and capture without separating the working team.",
       },
       {
-        heading: "Confirm the right session",
-        body: "Online booking allows you to choose a preferred date and session before sharing the production details. Studio access, facilities, support and final inclusions are confirmed through the booking process.",
+        heading: "Choose your session",
+        body: "Book a morning from 08:00 to 12:00 or an afternoon from 13:00 to 17:00. For several setups, ask about a ten-hour day. Allow time for loading in, lighting and packing up. We confirm your dates and inclusions in writing.",
       },
     ],
     features: [
-      "Private, professional studio hire",
-      "Flexible shooting spaces with versatile layouts",
+      "Half day · 4 hours · R2,500",
+      "Full day · 10 hours · R4,500",
       "On-site hair, makeup and wardrobe facilities",
-      "Suitable for film, photography, podcasting, interviews and content production",
-      "Online date and session selection",
-      "Located in Fairview, Gqeberha | Port Elizabeth, Eastern Cape",
+      "120 m² in total · 60 m² downstairs and 60 m² upstairs",
+      "Equipment and crew quoted separately",
+      "Fairview, Gqeberha · visits by appointment",
     ],
     relatedResourceSlugs: [
       "half-day-vs-full-day-studio-hire",
@@ -56,7 +56,7 @@ export const studioServices = [
   {
     slug: "photography-film",
     title: "Film, video and photography studio in Gqeberha | Port Elizabeth.",
-    seoTitle: "Film, Video & Photography Studio Port Elizabeth",
+    seoTitle: "Film & Photography Studio Hire in Gqeberha",
     description:
       "A purpose-built film studio, video studio and photography studio in Gqeberha | Port Elizabeth, Eastern Cape, with adaptable spaces and production support.",
     eyebrow: "Film & photography",
@@ -93,12 +93,12 @@ export const studioServices = [
   {
     slug: "podcast-studio",
     title: "Podcast studio in Gqeberha | Port Elizabeth.",
-    seoTitle: "Podcast Studio Gqeberha | Port Elizabeth",
+    seoTitle: "Podcast & Interview Studio in Gqeberha",
     description:
       "Record podcasts, filmed interviews and spoken-word content in an acoustically treated studio in Gqeberha | Port Elizabeth, Eastern Cape.",
     eyebrow: "Podcast & audio",
     intro:
-      "Studio GQ provides an acoustically treated podcast studio in Gqeberha | Port Elizabeth for podcasts, recorded interviews and spoken-word formats. Plan the room around the number of speakers, the conversation and whether the Eastern Cape production also needs to work on camera.",
+      "Record a podcast or film an interview in our acoustically treated space in Fairview, Gqeberha (Port Elizabeth). Share your speaker count and whether you need audio only or a filmed conversation so we can plan the setup and quote for equipment.",
     sections: [
       {
         heading: "Give the conversation a suitable space",
@@ -106,7 +106,7 @@ export const studioServices = [
       },
       {
         heading: "Bring audio and picture into one plan",
-        body: "The studio supports both podcast conversations and recorded interviews. Audio resources and podcast equipment may be available, while the flexible space can accommodate visual content requirements around the discussion.",
+        body: "For a filmed interview, tell us whether you want both guests in one frame or a separate angle for each speaker. Let us know if you are bringing your own cameras and microphones or need the studio team to quote for them.",
       },
       {
         heading: "Confirm what the recording needs",
@@ -130,7 +130,7 @@ export const studioServices = [
   {
     slug: "greenscreen-infinity-curve",
     title: "Greenscreen and infinity curve studio in Gqeberha | Port Elizabeth.",
-    seoTitle: "Greenscreen Studio Gqeberha | Port Elizabeth",
+    seoTitle: "Greenscreen & Infinity Curve Studio in Gqeberha",
     description:
       "Shoot film, video, photography and digital content in a greenscreen studio or on a seamless infinity curve in Gqeberha | Port Elizabeth, Eastern Cape.",
     eyebrow: "Specialist spaces",

@@ -62,7 +62,7 @@ function generateRequestId() {
   return `${value.slice(0, 8)}-${value.slice(8, 12)}-${value.slice(12, 16)}-${value.slice(16, 20)}-${value.slice(20)}`;
 }
 
-export function BookingEnquiryForm() {
+export function BookingEnquiryForm({ initialDate }: { initialDate: string }) {
   const [selectedDates, setSelectedDates] = useState<string[]>([]);
   const [selectedSession, setSelectedSession] = useState<BookingSession | "">("");
   const [calendarConfigured, setCalendarConfigured] = useState<boolean | null>(null);
@@ -304,6 +304,7 @@ export function BookingEnquiryForm() {
       <fieldset className="contents" disabled={isSubmitting}>
       <legend className="sr-only">Studio booking enquiry</legend>
       <BookingCalendar
+        initialDate={initialDate}
         dateError={fieldErrors.dates}
         onConfigurationChange={handleConfigurationChange}
         onDatesChange={handleDatesChange}

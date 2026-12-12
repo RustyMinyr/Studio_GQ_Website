@@ -115,7 +115,7 @@ export function WorkshopFeature({ compact = false, instance = "home" }: Workshop
           {[
             "Free to attend",
             "One practical day",
-            "First one coming soon",
+            "Join the workshop waitlist",
           ].map((item) => (
             <span
               className="border-b border-white/20 py-4 last:border-b-0 sm:border-b-0 sm:border-r sm:px-4 sm:first:pl-0 sm:last:border-r-0"

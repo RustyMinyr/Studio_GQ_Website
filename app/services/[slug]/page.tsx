@@ -176,7 +176,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div>
               <SectionLabel>What this supports</SectionLabel>
               <h2 className="max-w-[11ch] text-[clamp(2.4rem,4vw,4rem)] font-normal leading-[0.97] tracking-[-0.045em]">
-                Built around the production, not a preset.
+                {service.slug === "studio-hire" ? "Rates and facilities." : "Plan your setup."}
               </h2>
             </div>
             <ul className="mt-10 border-t border-[#a7a7a3]/60">
@@ -185,7 +185,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   className="grid grid-cols-[2.25rem_1fr] gap-3 border-b border-[#a7a7a3]/60 py-4 text-sm leading-6"
                   key={feature}
                 >
-                  <span className="text-[0.65rem] font-semibold tracking-[0.14em] text-[#787874]">
+                  <span className="text-[0.65rem] font-semibold tracking-[0.14em] text-[#666662]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span>{feature}</span>
@@ -215,7 +215,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 className="grid gap-5 border-t border-[#a7a7a3]/55 py-8 sm:grid-cols-[4rem_1fr] sm:py-10"
                 key={section.heading}
               >
-                <span className="text-xs font-semibold tracking-[0.15em] text-[#787874]">
+                <span className="text-xs font-semibold tracking-[0.15em] text-[#666662]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>

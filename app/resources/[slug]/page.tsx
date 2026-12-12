@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: ResourcePageProps): Promise<M
       description: article.description,
       url: path,
       publishedTime: article.publishedAt,
-      modifiedTime: article.publishedAt,
+      modifiedTime: article.updatedAt ?? article.publishedAt,
       authors: ["Studio GQ"],
       images: [
         {
@@ -92,7 +92,7 @@ export default async function ResourceArticlePage({ params }: ResourcePageProps)
         description: article.description,
         url: canonical,
         datePublished: article.publishedAt,
-        dateModified: article.publishedAt,
+        dateModified: article.updatedAt ?? article.publishedAt,
         image: `${siteUrl}${visual.src}`,
         author: {
           "@type": "Organization",
@@ -182,7 +182,7 @@ export default async function ResourceArticlePage({ params }: ResourcePageProps)
                     href={`#section-${index + 1}`}
                     className="grid grid-cols-[2rem_1fr] gap-2 text-xs leading-5 transition-colors hover:text-[#565656]"
                   >
-                    <span className="text-[0.62rem] font-semibold tracking-[0.14em] text-[#787874]">
+                    <span className="text-[0.62rem] font-semibold tracking-[0.14em] text-[#666662]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span>{section.heading}</span>
@@ -194,7 +194,7 @@ export default async function ResourceArticlePage({ params }: ResourcePageProps)
                   className="grid grid-cols-[2rem_1fr] gap-2 text-xs leading-5 transition-colors hover:text-[#565656]"
                   href="#practical-checklist"
                 >
-                  <span className="text-[0.62rem] font-semibold tracking-[0.14em] text-[#787874]">
+                  <span className="text-[0.62rem] font-semibold tracking-[0.14em] text-[#666662]">
                     ✓
                   </span>
                   <span>Practical checklist</span>
@@ -230,7 +230,7 @@ export default async function ResourceArticlePage({ params }: ResourcePageProps)
                   key={section.heading}
                 >
                   <div className="grid gap-4 sm:grid-cols-[3rem_1fr]">
-                    <span className="text-xs font-semibold tracking-[0.15em] text-[#787874]">
+                    <span className="text-xs font-semibold tracking-[0.15em] text-[#666662]">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div>
@@ -273,7 +273,7 @@ export default async function ResourceArticlePage({ params }: ResourcePageProps)
                     className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-white/20 py-4 text-sm leading-6 text-white/80"
                     key={item}
                   >
-                    <span className="text-[0.62rem] font-semibold tracking-[0.14em] text-white/45">
+                    <span className="text-[0.62rem] font-semibold tracking-[0.14em] text-white/65">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span>{item}</span>

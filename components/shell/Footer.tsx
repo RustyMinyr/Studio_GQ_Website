@@ -17,6 +17,7 @@ export function Footer() {
           <p className="site-footer__label">Contact</p>
           <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
           <a href={`tel:${contactDetails.phoneHref}`}>{contactDetails.phoneDisplay}</a>
+          <p>Visits by appointment</p>
           <address className="not-italic">
             <a href={studioLocation.mapUrl} rel="noopener noreferrer" target="_blank">
               {contactDetails.address.map((line) => (

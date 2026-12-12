@@ -12,25 +12,25 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Film, Video & Photography Studio Port Elizabeth | Studio GQ",
+    default: "Studio Hire in Gqeberha (Port Elizabeth) | Studio GQ",
     template: "%s | Studio GQ",
   },
   description:
-    "Studio GQ is a purpose-built film, video and photography studio in Gqeberha | Port Elizabeth, Eastern Cape, with podcast, greenscreen and production support.",
+    "Hire Studio GQ in Fairview, Gqeberha for film, photography, podcasts and greenscreen shoots. Check dates and studio rates from R2,500 for four hours.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_ZA",
     url: siteUrl,
     siteName: "Studio GQ",
-    title: "Film, Video & Photography Studio Port Elizabeth | Studio GQ",
+    title: "Studio Hire in Gqeberha (Port Elizabeth) | Studio GQ",
     description:
       "A purpose-built film, video, photography, podcast and greenscreen studio in Gqeberha | Port Elizabeth, Eastern Cape.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Studio GQ — Create Without Compromise" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Film, Video & Photography Studio Port Elizabeth | Studio GQ",
+    title: "Studio Hire in Gqeberha (Port Elizabeth) | Studio GQ",
     description:
       "Purpose-built creative production space in Gqeberha | Port Elizabeth, Eastern Cape.",
     images: ["/og.png"],
@@ -46,7 +46,7 @@ const localBusiness = {
   alternateName: "Studio GQ Port Elizabeth",
   url: siteUrl,
   description:
-    "A purpose-built film, video, photography, podcast and greenscreen studio serving Gqeberha | Port Elizabeth and the Eastern Cape.",
+    "Film, photography and podcast studio in Fairview, Gqeberha (Port Elizabeth). The 120 m² studio spans two floors of 60 m² each. Visits by appointment.",
   logo: `${siteUrl}/logos/studio-gq-black.png`,
   image: [
     `${siteUrl}/images/hero-studio-gq.webp`,
@@ -62,20 +62,6 @@ const localBusiness = {
     "@type": "GeoCoordinates",
     latitude: studioLocation.latitude,
     longitude: studioLocation.longitude,
-  },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ],
-    opens: "00:00",
-    closes: "23:59",
   },
   areaServed: studioServiceAreas,
   potentialAction: {
