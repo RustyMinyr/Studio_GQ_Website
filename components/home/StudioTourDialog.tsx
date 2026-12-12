@@ -1,28 +1,31 @@
 "use client";
 
 import { useRef } from "react";
+import { StudioVideo } from "./StudioVideo";
 
 export function StudioTourDialog() {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   function openTour() {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     dialog.showModal();
-    void videoRef.current?.play().catch(() => {
+    const video = dialog.querySelector("video");
+    if (!video) return;
+    video.poster = "/images/gallery/studio-gq-tour-poster.jpg";
+    void video.play().catch(() => {
       // Native controls remain available when autoplay is blocked.
     });
   }
 
   function closeTour() {
-    videoRef.current?.pause();
+    dialogRef.current?.querySelector("video")?.pause();
     dialogRef.current?.close();
   }
 
   function resetTour() {
-    const video = videoRef.current;
+    const video = dialogRef.current?.querySelector("video");
     if (!video) return;
 
     video.pause();
@@ -46,7 +49,6 @@ export function StudioTourDialog() {
         ref={dialogRef}
         aria-labelledby="studio-tour-dialog-title"
         className="studio-tour-dialog"
-        onCancel={() => videoRef.current?.pause()}
         onClose={resetTour}
         onClick={(event) => {
           if (event.target === event.currentTarget) closeTour();
@@ -71,17 +73,7 @@ export function StudioTourDialog() {
             </button>
           </div>
 
-          <video
-            ref={videoRef}
-            className="studio-tour-dialog__video"
-            controls
-            playsInline
-            preload="none"
-            poster="/images/gallery/studio-gq-tour-poster.jpg"
-          >
-            <source src="/videos/studio-gq-tour.mp4" type="video/mp4" />
-            Your browser does not support embedded video.
-          </video>
+          <StudioVideo film="tour" className="studio-tour-dialog__video" inDialog />
         </div>
       </dialog>
     </>

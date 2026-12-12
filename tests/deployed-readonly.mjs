@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { join,relative } from 'node:path';
 const origin=process.argv[2];
 if(!['http://localhost:3042','https://www.studiogq.co.za'].includes(origin))throw new Error('This test targets only Studio GQ private or public deployments.');
-const routes=['/','/booking','/services','/resources','/privacy','/terms',
+const routes=['/','/studio-tour','/booking','/services','/resources','/privacy','/terms',
 '/services/studio-hire','/services/photography-film','/services/podcast-studio','/services/greenscreen-infinity-curve','/services/equipment-production-support',
 '/resources/studio-lighting-basics','/resources/stills-vs-video-lighting','/resources/clean-interview-sound','/resources/podcast-studio-setup-guide',
 '/resources/greenscreen-shoot-preparation','/resources/infinity-curve-shooting-guide','/resources/half-day-vs-full-day-studio-hire','/resources/studio-production-day-checklist'];

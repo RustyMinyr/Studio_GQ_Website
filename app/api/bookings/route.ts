@@ -145,9 +145,19 @@ export async function POST(request: NextRequest) {
       notifyStudioOfBooking(parsed.data, bookingId),
       notifyClientOfPendingBooking(parsed.data, bookingId),
     ]);
+    const mailIssue = [notification, pendingEmail].some(
+      (result) => !result.sent && result.reason !== "disabled",
+    );
+    if (mailIssue) {
+      console.error("Studio booking saved with incomplete notifications", {
+        bookingId, studio: notification.reason, customer: pendingEmail.reason,
+      });
+    }
     return NextResponse.json(
       {
-        message: "Your booking has been submitted. A member of the Studio GQ team will be in touch shortly.",
+        message: mailIssue
+          ? `Your request was saved, but we couldn't send all notifications. Please contact bookings@studiogq.co.za with reference ${bookingId}. You don't need to submit again.`
+          : "Your booking request has been submitted. A member of the Studio GQ team will be in touch shortly.",
         bookingGroupId: bookingId,
         notification: notification.reason,
         pendingEmail: pendingEmail.reason,

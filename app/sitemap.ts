@@ -6,6 +6,7 @@ import { seoContentUpdatedAt, siteUrl } from "@/lib/site-content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    { url: `${siteUrl}/studio-tour`, lastModified: seoContentUpdatedAt },
     { url: siteUrl, lastModified: seoContentUpdatedAt, changeFrequency: "monthly", priority: 1 },
     {
       url: `${siteUrl}/services`,
@@ -27,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...resourceArticles.map((article) => ({
       url: `${siteUrl}/resources/${article.slug}`,
-      lastModified: article.publishedAt,
+      lastModified: "updatedAt" in article ? article.updatedAt : article.publishedAt,
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })),

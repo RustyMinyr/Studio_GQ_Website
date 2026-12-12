@@ -1,5 +1,5 @@
 export const siteUrl = "https://www.studiogq.co.za";
-export const seoContentUpdatedAt = "2026-08-17";
+export const seoContentUpdatedAt = "2026-12-12";
 
 export const studioLocation = {
   displayName: "Gqeberha | Port Elizabeth",
@@ -38,6 +38,7 @@ export const primaryNavigation = [
 export const footerNavigation = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
+  { href: "/studio-tour", label: "Studio tour" },
   { href: "/#about", label: "About" },
   { href: "/#equipment", label: "Equipment" },
   { href: "/resources", label: "Learn" },

@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { StudioVideo } from "./StudioVideo";
 
 const studioMoments = [
   {
@@ -72,17 +73,7 @@ export function StudioMomentsSection() {
 
           <Reveal delay={0.12} className="h-full">
             <figure className="relative aspect-video h-full overflow-hidden bg-[#151515] lg:aspect-auto">
-              <video
-                className="h-full w-full object-contain"
-                controls
-                playsInline
-                preload="none"
-                poster="/images/gallery/studio-gq-video-poster.jpg"
-                aria-label="Studio GQ overview video"
-              >
-                <source src="/videos/studio-gq-overview.mp4" type="video/mp4" />
-                Your browser does not support the video element.
-              </video>
+              <StudioVideo film="overview" className="h-full w-full object-contain" />
             </figure>
           </Reveal>
         </div>

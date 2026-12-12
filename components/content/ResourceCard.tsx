@@ -43,7 +43,7 @@ export function ResourceCard({
           <div className="mt-6 grid grid-cols-[2.75rem_1fr] gap-4 sm:grid-cols-[3.5rem_1fr] sm:gap-5">
             <span
               aria-hidden="true"
-              className="pt-1 text-[0.65rem] font-semibold tracking-[0.16em] text-[#787874]"
+              className="pt-1 text-[0.65rem] font-semibold tracking-[0.16em] text-[#666662]"
             >
               {String(index + 1).padStart(2, "0")}
             </span>
@@ -84,7 +84,7 @@ export function ResourceCard({
         >
           <span
             aria-hidden="true"
-            className="self-start pt-1 text-[0.65rem] font-semibold tracking-[0.16em] text-[#787874]"
+            className="self-start pt-1 text-[0.65rem] font-semibold tracking-[0.16em] text-[#666662]"
           >
             {String(index + 1).padStart(2, "0")}
           </span>
@@ -127,7 +127,7 @@ export function ResourceCard({
         <span
           aria-hidden="true"
           className={`text-xs font-semibold tracking-[0.16em] ${
-            isDark ? "text-white/45" : "text-[#787874]"
+            isDark ? "text-white/65" : "text-[#666662]"
           }`}
         >
           {String(index + 1).padStart(2, "0")}

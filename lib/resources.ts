@@ -11,6 +11,7 @@ export type ResourceArticle = {
   category: string;
   readTimeMinutes: number;
   publishedAt: string;
+  updatedAt?: string;
   introduction: string;
   sections: readonly ResourceSection[];
   checklist: readonly string[];
@@ -385,16 +386,24 @@ export const resourceArticles = [
   },
   {
     slug: "half-day-vs-full-day-studio-hire",
+    updatedAt: "2026-12-12",
     title: "Half-day or full-day studio hire: how much shoot time do you really need?",
     seoTitle: "Half-Day vs Full-Day Studio Hire",
     description:
-      "A practical way to estimate setup, shooting, changes and wrap time before choosing a studio session.",
+      "Compare four-hour and ten-hour studio hire in Gqeberha. See Studio GQ rates, session times and a sample schedule for a half-day interview.",
     category: "Planning",
     readTimeMinutes: 6,
     publishedAt: "2026-07-31",
     introduction:
       "The camera may only be recording for part of a studio booking. Load-in, lighting, sound checks, wardrobe, rehearsals, set changes, file reviews and wrap all use the same session time. Choosing between a half day and a full day is easier when the whole production is scheduled, not only the shot list.",
     sections: [
+      {
+        heading: "What does studio hire cost in Gqeberha?",
+        paragraphs: [
+          "At Studio GQ in Fairview, a four-hour session costs R2,500. Choose 08:00–12:00 or 13:00–17:00. A ten-hour day costs R4,500. Gear and production support are quoted separately.",
+          "For a morning interview, you could spend 08:00–09:00 setting lights and checking sound, record from 09:00–10:30, then allow 45 minutes for pickups and 45 minutes for packing and file checks. A second lighting setup or several guest changes may make a full day a better fit.",
+        ],
+      },
       {
         heading: "Count setups, not only final images",
         paragraphs: [

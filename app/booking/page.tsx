@@ -4,6 +4,10 @@ import { BookingEnquiryForm } from "@/components/contact/BookingEnquiryForm";
 import { EasternCapeStrip } from "@/components/home/EasternCapeStrip";
 import { PageHero } from "@/components/ui/PageHero";
 import { contactDetails } from "@/lib/site-content";
+import { currentJohannesburgDate } from "@/lib/booking-schema";
+
+// Share the request's SAST date with the first client render, including at midnight.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Studio Booking Gqeberha | Port Elizabeth",
@@ -89,7 +93,7 @@ export default function BookingPage() {
             </address>
           </aside>
 
-          <BookingEnquiryForm />
+          <BookingEnquiryForm initialDate={currentJohannesburgDate()} />
         </div>
       </section>
 

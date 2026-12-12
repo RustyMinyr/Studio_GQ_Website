@@ -1,21 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { monthSchema } from "@/lib/booking-schema";
+import { currentJohannesburgDate, monthSchema } from "@/lib/booking-schema";
 import {
   getOccupiedDates,
   TursoBookingError,
 } from "@/lib/turso-bookings";
 import { getTursoConfig } from "@/lib/turso";
-
-function currentMonth() {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Africa/Johannesburg",
-    year: "numeric",
-    month: "2-digit",
-  })
-    .format(new Date())
-    .replace("/", "-");
-}
 
 function monthBounds(month: string) {
   const [year, monthNumber] = month.split("-").map(Number);
@@ -32,7 +22,7 @@ const headers = {
 };
 
 export async function GET(request: NextRequest) {
-  const rawMonth = request.nextUrl.searchParams.get("month") ?? currentMonth();
+  const rawMonth = request.nextUrl.searchParams.get("month") ?? currentJohannesburgDate().slice(0, 7);
   const parsedMonth = monthSchema.safeParse(rawMonth);
 
   if (!parsedMonth.success) {

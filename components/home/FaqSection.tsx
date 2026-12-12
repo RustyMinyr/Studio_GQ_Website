@@ -4,12 +4,16 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 
 const questions: FaqItem[] = [
   {
+    question: "How big is Studio GQ?",
+    answer: "The studio has 120 m² across two floors, with 60 m² downstairs and 60 m² upstairs. Visits are by appointment. Contact us to arrange a walk-through and check the space for your setup.",
+  },
+  {
     question: "How do I book Studio GQ?",
     answer: "Use online booking to choose your preferred date and session, select any optional production extras and tell us about the shoot. The team will confirm availability, quote additional items separately and share the next booking steps.",
   },
   {
     question: "What is included with studio hire?",
-    answer: "What is included depends on the chosen setup and production requirements. Your confirmation will clearly list the studio access, facilities and agreed support included in the booking.",
+    answer: "Studio hire costs R2,500 for four hours or R4,500 for ten hours. Gear and crew are quoted separately. Your booking confirmation lists the facilities and support agreed for your shoot.",
   },
   {
     question: "Can I rent lighting, grip or other gear?",

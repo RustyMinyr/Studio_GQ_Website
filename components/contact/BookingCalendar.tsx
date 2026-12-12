@@ -21,6 +21,7 @@ type AvailabilityState =
   | { kind: "error" };
 
 type BookingCalendarProps = {
+  initialDate: string;
   refreshKey: number;
   selectedDates: string[];
   selectedSession: SessionValue | "";
@@ -54,8 +55,8 @@ function monthKey(date: Date) {
   return toDateKey(date).slice(0, 7);
 }
 
-function startOfToday() {
-  const [year, month, day] = currentJohannesburgDate().split("-").map(Number);
+function calendarDate(dateKey: string) {
+  const [year, month, day] = dateKey.split("-").map(Number);
   return new Date(year, month - 1, day);
 }
 
@@ -65,6 +66,7 @@ function isSessionOccupied(session: SessionValue, slots: Set<OccupiedSlot>) {
 }
 
 export function BookingCalendar({
+  initialDate,
   refreshKey,
   selectedDates,
   selectedSession,
@@ -74,8 +76,9 @@ export function BookingCalendar({
   dateError,
   sessionError,
 }: BookingCalendarProps) {
+  const [todayKey, setTodayKey] = useState(initialDate);
   const [displayMonth, setDisplayMonth] = useState(() => {
-    const today = startOfToday();
+    const today = calendarDate(initialDate);
     return new Date(today.getFullYear(), today.getMonth(), 1);
   });
   const [availability, setAvailability] = useState<AvailabilityState>({ kind: "loading" });
@@ -83,6 +86,34 @@ export function BookingCalendar({
     () => new Map(),
   );
   const [retryKey, setRetryKey] = useState(0);
+
+  useEffect(() => {
+    function checkDate() {
+      const key = currentJohannesburgDate();
+      if (key <= todayKey) return;
+      setTodayKey(key);
+      const start = calendarDate(key.slice(0, 7) + "-01");
+      if (displayMonth < start) {
+        setAvailability({ kind: "loading" });
+        onConfigurationChange(null);
+        setDisplayMonth(start);
+      }
+      if (selectedDates.some((date) => date < key)) {
+        onDatesChange(selectedDates.filter((date) => date >= key));
+        onSessionChange("");
+      }
+    }
+    const firstCheck = window.setTimeout(checkDate, 0);
+    const timer = window.setInterval(checkDate, 60_000);
+    window.addEventListener("pageshow", checkDate);
+    document.addEventListener("visibilitychange", checkDate);
+    return () => {
+      window.clearTimeout(firstCheck);
+      window.clearInterval(timer);
+      window.removeEventListener("pageshow", checkDate);
+      document.removeEventListener("visibilitychange", checkDate);
+    };
+  }, [displayMonth, onConfigurationChange, onDatesChange, onSessionChange, selectedDates, todayKey]);
 
   const loadAvailability = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -150,7 +181,7 @@ export function BookingCalendar({
     return cells;
   }, [displayMonth]);
 
-  const today = startOfToday();
+  const today = calendarDate(todayKey);
   const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
   const canGoBack = displayMonth > currentMonth;
   const selectionEnabled = availability.kind === "ready" || availability.kind === "preview";
